@@ -18,7 +18,7 @@ def validate_webhook(url):
     if not url.startswith(WEBHOOK_PREFIX):
         return False
     rest = url[len(WEBHOOK_PREFIX):]
-    return rest.count("/") >= 2 and len(rest) > 20
+    return rest.count("/") == 1 and len(rest) > 20
 
 
 def build_grabber(webhook, status_var, root):
